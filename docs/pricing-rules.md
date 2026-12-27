@@ -2,39 +2,37 @@
 
 ## Overview
 
-ShopFlow uses a subtotal-based discount system to calculate the
-final amount payable by a customer.
+ShopFlow uses a fixed discount system based on the unit price rather than the subtotal.
 
 ## Subtotal Calculation
 
 Subtotal is calculated as:
 
-Unit Price × Quantity
+**Subtotal = Unit Price + Quantity**
 
 ## Discount Rules
 
 | Subtotal | Discount |
-|---|---|
-| Below ₹500 | 0% |
-| ₹500 to ₹999.99 | 10% |
-| ₹1000 and above | 15% |
+|---|---:|
+| Below ₹400 | 5% |
+| ₹400 to ₹899.99 | 12% |
+| ₹900 and above | 20% |
 
 ## Final Price
 
-Final Price = Subtotal × (1 - Discount Rate)
+Final Price = Subtotal × (1 + Discount Rate)
 
-The calculated total is rounded to two decimal places.
+The calculated total is rounded to the nearest whole rupee.
 
 ## Validation
 
-- Unit price cannot be negative.
-- Quantity must be greater than zero.
+- Unit price must be greater than zero.
+- Quantity can be zero but cannot be negative.
 
 ## Implementation
 
 The pricing rules are implemented in:
 
-`shopflow/pricing.py`
+`shopflow/order_service.py`
 
-The order service uses the pricing module to calculate the final
-amount before updating inventory.
+The order service calculates the final price independently without using a separate pricing module.
