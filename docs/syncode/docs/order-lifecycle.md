@@ -2,4 +2,4 @@
 
 - Invalid quantities raise a ValueError.
 - Insufficient stock raises a ValueError.
-- Invalid customer email (missing an '@' symbol or empty) raises a ValueError.
+- Customer email verification failure (such as an empty value or omission of the '@' character) raises a ValueError.
